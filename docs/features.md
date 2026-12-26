@@ -1,80 +1,65 @@
-# What PopkaStudio can do
+# Funciones de PopkaStudio
 
-[Main page](../README.md) · [Русский](features.ru.md)
+[Inicio](../README.md) · [Placas compatibles](boards.md)
 
-[Editor](#editor) · [Watch faces](#watch-faces) · [Apps](#apps) · [Maps](#maps) · [Quick settings](#quick-settings) · [Screen and buttons](#screen-and-buttons) · [Phone and home](#phone-and-home) · [Your own code](#your-own-code)
-
-The studio shows only what fits the board you picked. The board pages say [what works where](boards.md).
+El editor muestra las funciones disponibles para la placa elegida. Cada proyecto está vinculado a una placa.
 
 ## Editor
 
-- **Layers.** Everything on the screen is a layer. Move it, resize it, change its colors, make as many copies as you like.
-- **Links.** Connect screens with taps and swipes. **Map** shows all the screens and the links between them.
-- **Try.** The whole watch runs in the browser, with the mouse as your finger.
-- **Live.** Every change shows on the board as you make it.
-- **Load.** PopkaStudio builds the firmware from your project and writes it to the board. A part you don't use isn't in the firmware at all.
-- **Over Wi-Fi.** On the AMOLED 2.06 and 1.75C, Load and Live work without a cable too.
-- **It knows your board.** The dot next to the board's name is green when this project is on it, blue for PopkaStudio firmware from another project or version, yellow for someone else's. **Save its firmware** keeps a copy of what was there before you.
-- **English and Russian.** EN · RU on the start window switches the studio, **System → Language** switches the words on the watch.
+- **Capas.** Cada elemento de la pantalla es una capa. Puedes moverla, cambiar su tamaño y color o duplicarla.
+- **Conexiones.** Une pantallas con pulsaciones y gestos. **Mapa** muestra las pantallas y sus conexiones.
+- **Probar.** Ejecuta el reloj en el navegador. El ratón actúa como un dedo.
+- **En directo.** Refleja los cambios en la placa conectada.
+- **Cargar.** Genera el firmware del proyecto y lo escribe en la placa. Los elementos que no utilizas quedan fuera del firmware.
+- **Por Wi-Fi.** Algunas placas permiten cargar y usar En directo sin cable tras la primera carga por USB.
+- **Estado de la placa.** El indicador junto al nombre señala si está instalado este proyecto, otro proyecto de PopkaStudio u otro firmware. **Guardar su firmware** conserva una copia del firmware anterior.
+- **Idioma.** El selector ES, EN y RU cambia el idioma del editor. El ajuste Sistema → Idioma del proyecto controla las palabras del reloj según las opciones disponibles en el firmware original.
 
-## Watch faces
+## Esferas
 
-- **Clocks:** sixteen styles, from thin Hairline to Neon, Flip, LCD and Hands, plus a clock made of dots.
-- **Around the clock:** dates, the week, steps, the battery and the weather, in a line or curved along the edge. Stars with meteors, and Popka the pixel parrot.
-- **Weather widgets:** a huge temperature with the sky moving inside the digits, the next 12 hours as a curve, an old barometer, what to wear, a little weather buddy, pixel weather and the days ahead.
-- **Twenty ready faces for the AMOLED 2.06 on its side:** Coil, Widgets, Sunrise, Orbits, Constellations, Cyberpunk, Terminal and more. Every part of them is a layer.
-- **Change the face on the watch (AMOLED 2.06 on its side):** click the faces you want in **App → Watch faces**. On the watch, open **Gallery → Watch faces**, swipe and tap. The watch remembers your choice.
-- **Dot watch face (AMOLED 2.06 on its side):** the same dots flow into the time, the date and the weather.
-- **Agent:** an animated face for a voice assistant with twelve moods. Your own program can switch them with the `agent` command over USB.
+- Dieciséis estilos de reloj y un reloj de puntos.
+- Fecha, semana, pasos, batería y tiempo alrededor del reloj. Fondos de estrellas y meteoros, y el loro pixelado Popka.
+- Widgets meteorológicos con temperatura, previsión de doce horas, barómetro, recomendaciones de ropa y previsión de varios días.
+- Veinte esferas preparadas para la AMOLED 2.06 en horizontal. Cada parte es una capa.
+- En la galería del reloj puedes deslizar y tocar una esfera para cambiarla.
+- El agente muestra una cara animada con doce estados. Un programa externo puede cambiarlos mediante el comando `agent` por USB.
 
-## Apps
+## Aplicaciones
 
-- **Gallery:** the list of apps, opened with a swipe up or from the side.
-- **Weather** for up to six cities.
-- **Timer (AMOLED 2.06):** saved timers as tiles, a dial for a new one, vibration at the end.
-- **Pomodoro:** focus and break intervals, made by [YKatrechko](https://github.com/YKatrechko).
-- **Music** and a voice **Recorder**, on boards with sound.
-- **Steps, Battery, Power, Brightness** and **About**, with live data about the board itself.
-- **3D Race (AMOLED 2.06 on its side):** a race against five cars. Tilt your hand to steer, touch the screen to brake.
-- **Three snake games** that play themselves.
-- **Vacuum:** a screen for a robot vacuum. It is a demo, no real robot is connected yet.
-- **Video (7″ board):** clips from a microSD card, or straight from your computer over Wi-Fi with **Stream**. The **+** button converts a clip and writes it to the card; it needs [ffmpeg](https://ffmpeg.org).
-- **Radio,** on boards with a speaker: internet stations from the [Radio Browser](https://www.radio-browser.info) catalog. [Whose stations these are](credits.md#radio-stations)
+- **Galería.** Lista de aplicaciones accesible con un gesto hacia arriba o desde un lado.
+- **Tiempo.** Previsión para hasta seis ciudades.
+- **Temporizador.** Temporizadores guardados y aviso por vibración en la AMOLED 2.06.
+- **Pomodoro.** Intervalos de concentración y descanso.
+- **Música y Grabadora.** Disponibles en placas con sonido.
+- **Pasos, Batería, Encendido, Brillo e Información.** Datos del dispositivo en directo.
+- **Carrera 3D.** En la AMOLED 2.06 en horizontal, inclina la mano para girar y toca la pantalla para frenar.
+- **Serpientes.** Tres juegos automáticos.
+- **Aspiradora.** Pantalla de demostración, sin conexión a una aspiradora real.
+- **Vídeo.** En la placa de 7 pulgadas, reproduce archivos de microSD o recibe vídeos del ordenador por Wi-Fi. La conversión requiere ffmpeg.
+- **Radio.** En placas con altavoz, utiliza el catálogo de Radio Browser.
 
-## Maps
+## PopkaMaps
 
-For the AMOLED 1.75 and 1.75C, and for the 7″ board held wide. It is a demo ride so far: a car drives around central Manhattan by itself, and there is no GPS navigation yet.
+Disponible según la documentación original para las AMOLED 1.75 y 1.75C y la placa de 7 pulgadas en horizontal. La demostración muestra un coche que circula automáticamente por el centro de Manhattan. La navegación GPS real todavía no está implementada.
 
-- **Three views:** Road, Wide and Tilt, with the speed, the street and the next turn.
-- **NFS mode:** only the streets and the route.
-- **Eight themes:** Standard and Standard Day, Neon Blue, Roadster, Fallout, Cyberpunk, GTA 6 Night and GTA 6 Day. The view and the theme can be changed on the watch.
-- **Three zooms:** tap the map for the next one.
-- **On the 7″ board** the map has its own layout and runs at about 30 frames per second. Swipe up for the view and the theme, down for brightness and modes.
-- **Every part is a layer:** the arrow, the route, the speed, the street name.
+- Tres vistas con velocidad, calle y próximo giro.
+- Modo NFS, que muestra calles y ruta.
+- Ocho temas visuales, incluidos GTA 6 de día y de noche.
+- Tres niveles de ampliación al tocar el mapa.
+- Cada parte, como la flecha, la ruta y la velocidad, es una capa editable.
 
-## Quick settings
+## Ajustes rápidos
 
-Swipe down on the home screen for brightness, volume, Wi-Fi, Always On, lock and screen off. On the AMOLED 2.06 and the round boards you build this panel yourself: buttons and sliders anywhere inside the glass, their icons and colors, what a tap and a hold do, several pages. You can also rearrange it on the watch.
+Desliza hacia abajo desde inicio para abrir brillo, volumen, Wi-Fi, pantalla siempre activa, bloqueo y apagado de pantalla. En placas compatibles puedes diseñar el panel, colocar botones y controles, definir sus acciones y crear varias páginas.
 
-## Screen and buttons
+## Pantalla y botones
 
-- **Always On** with its own brightness.
-- **Waking up** by a touch, a button or raising your wrist.
-- **Side buttons:** you choose what they do.
-- **Only on the AMOLED 2.06:**
-  - the screen goes dark when the watch lies still;
-  - cover it with your palm, and it switches to Always On;
-  - a face of its own while it charges;
-  - the whole interface in one color, by a schedule if you like;
-  - a full restart from the Power screen.
+Puedes configurar la pantalla siempre activa, la forma de activarla y los botones laterales. En la AMOLED 2.06 también se ofrecen opciones de reposo, carga y tema de un solo color.
 
-## Phone and home
+## Teléfono y casa
 
-- **[PopkaWatch for iPhone](iphone-app.md)** sends the weather and the exact time to the watch over Bluetooth.
-- **Presence:** the AMOLED 2.06 tells the house where you are over Bluetooth. An LCD 4B on the wall can listen for it and show who is home. Room trackers such as ESPresense hear it too.
+La aplicación PopkaWatch para iPhone envía la hora y el tiempo por Bluetooth. La función Presencia permite que dispositivos compatibles detecten el reloj para mostrar quién está en casa.
 
-## Your own code
+## Código propio
 
-- **A layer or a whole screen** in C++ lives in a folder of its own and shows in the editor as you write it.
-- **An AI assistant can write it with you:** the guide for it is in the folder.
-- **Updates don't touch it,** and you can send it to everybody straight from the browser. How: [DEVELOPMENT.md](../DEVELOPMENT.md)
+Puedes crear capas o pantallas completas en C++ dentro de una carpeta propia. Consulta [Desarrollo](../DEVELOPMENT.md) para el formato y las herramientas. El proyecto conserva estas piezas al actualizar.

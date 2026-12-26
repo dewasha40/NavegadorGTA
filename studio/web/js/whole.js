@@ -15,7 +15,7 @@ import { initBoard, loadFor, boardMark, onBoard } from './board.js';
 import { liveOff } from './live.js';
 import { initSplit } from './panels.js';
 import { pieceOf, pieceName, pieceAbout, troubleAt, onPieces, openFolder, openFile, copyPiece } from './pieces.js';
-import { T, RU, ago, wayName } from './i18n.js';
+import { T, RU, ES, ago, wayName } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const LINES = 400;  // (kept in the log)
@@ -211,7 +211,7 @@ function facts(w) {
   if ($('whole-about').textContent !== text) $('whole-about').textContent = text;
   $('whole-about').parentElement.hidden = !about;
   $('whole-size').parentElement.hidden = !bytes;
-  if (bytes) $('whole-size').textContent = `${T('{0} MB', (bytes / 1e6).toLocaleString(RU ? 'ru' : 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 }))} · ${share}${RU ? ' ' : ''}%`;
+  if (bytes) $('whole-size').textContent = `${T('{0} MB', (bytes / 1e6).toLocaleString(ES ? 'es' : RU ? 'ru' : 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 }))} · ${share}${RU ? ' ' : ''}%`;
   $('whole-act').textContent = T(p.mine ? 'Open its folder' : 'Make my own copy');
   const ways = Object.entries(w.ways), key = JSON.stringify([ways, w.pageWay]);
   if (key === w.waysKey) return;
@@ -293,7 +293,7 @@ export function initWhole(lost) {
   new ResizeObserver(() => { if (now) place(now); }).observe(box);
 
   $('whole-again').onclick = again;
-  if (RU) $('whole-clear').textContent = T('Clear the log');  // (not the word alone: "Clear" is the weather elsewhere)
+  if (RU || ES) $('whole-clear').textContent = T('Clear the log');  // (not the word alone: "Clear" is the weather elsewhere)
   $('whole-clear').onclick = () => $('whole-log').replaceChildren();
   $('whole-err').onclick = () => { if (now?.bad) openFile(now.id, now.bad.file, now.bad.line); };
   $('whole-act').onclick = async () => {

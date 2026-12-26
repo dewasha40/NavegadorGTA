@@ -14,7 +14,7 @@ import { preview } from './previews.js';
 import { justUpdated } from './update.js';
 import { onOpenScreen, pieceOf, pieces, pieceName, bigPieces, loadPieces, onPieces, tellPieces, newScreen, renamePiece, deletePiece } from './pieces.js';
 import { openWhole, closeWhole, wholeOpen, initWhole } from './whole.js';
-import { T, RU, ago, wayName } from './i18n.js';
+import { T, RU, ES, ago, wayName } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 let boards = [], projects = [], board = null, way = null, kind = null, opened = false, onOpen = null, ready = null;
@@ -117,7 +117,7 @@ const ytMenuOpen = () => MENUS.some(([, m]) => !$(m).hidden);
 function ytDate(iso) {
   const d = new Date(iso + 'T12:00');
   if (!iso || isNaN(d)) return '';
-  return d.toLocaleDateString(RU ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', ...(d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) });
+  return d.toLocaleDateString(ES ? 'es-ES' : RU ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', ...(d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) });
 }
 
 // One project built for several boards (info.json "group", 18 Dec 2026 — the user: "one card; inside it, the choice of
@@ -233,7 +233,7 @@ function ytPage(p) {
   if (p.app) step('Get the iPhone app', 'The weather and the time over Bluetooth', [ytLink(SVG.apple + ' How to', IPHONE_APP)]);
   // the last step: the video (no link yet — "soon"), a like and the channel
   let watch;
-  const WATCH = RU ? T('Watch the video') : 'Watch';  // (not the word alone: "Watch" is the watch elsewhere)
+  const WATCH = (RU || ES) ? T('Watch the video') : 'Watch';  // (not the word alone: "Watch" is the watch elsewhere)
   if (p.video) watch = ytLink('<i class="yt-mark" aria-hidden="true"></i>' + WATCH, v.href);
   else watch = make('span', 'ytp-btn', WATCH + ' '), watch.append(make('span', 'ytp-soon', 'soon'));
   step('Watch, like, subscribe', 'The full build on YouTube — a like and a subscribe help a lot', [watch, ytLink('Subscribe', SUBSCRIBE, ' yt')]);

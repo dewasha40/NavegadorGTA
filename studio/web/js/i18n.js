@@ -10,6 +10,8 @@
 // Dictionaries: js/i18n/ru-*.js, each `export default { 'English': 'Русский', … }`; a value may be a function of the
 // pieces ({0}, {1}… as arguments) — for plural forms (see plural). Patterns: `export const patterns = [[/re/, 'repl'], …]`.
 // An element with translate="no" (and all inside it) is left as it is.
+import es from './i18n/es.js';
+import { esPatterns } from './i18n/es-patterns.js';
 import ui, { patterns as uiP } from './i18n/ru-ui.js';
 import panels, { patterns as panelsP } from './i18n/ru-panels.js';
 import catalog, { patterns as catalogP } from './i18n/ru-state.js';
@@ -17,14 +19,21 @@ import data, { patterns as dataP } from './i18n/ru-data.js';
 import made, { patterns as madeP } from './i18n/ru-pieces.js';
 
 const KEY = 'popka.lang';
-export const LANG = (() => { try { return localStorage.getItem(KEY) === 'ru' ? 'ru' : 'en'; } catch { return 'en'; } })();
+export const LANG = (() => { try { const v = localStorage.getItem(KEY); return ['en', 'ru', 'es'].includes(v) ? v : 'es'; } catch { return 'es'; } })();
 export const RU = LANG === 'ru';
+export const ES = LANG === 'es';
+const TRANSLATED = RU || ES;
 
 const DICT = new Map();
 const PATTERNS = [];
 if (RU) {
   for (const d of [data, made, catalog, panels, ui]) for (const k in d) DICT.set(k, d[k]);  // (later ones win)
   for (const p of [uiP, panelsP, catalogP, dataP, madeP]) if (p) PATTERNS.push(...p);
+}
+
+if (ES) {
+  for (const [k, v] of Object.entries(es)) DICT.set(k, v);
+  PATTERNS.push(...esPatterns);
 }
 
 // Words that come while the page lives (a piece's own Russian name: pieces.js) — none of the dictionaries' is changed
@@ -48,7 +57,7 @@ export function ago(t) {
   if (s < 3600) return T`${Math.floor(s / 60)} min ago`;
   if (d.toDateString() === today.toDateString()) return T`${Math.floor(s / 3600)} h ago`;
   if (new Date(today - 864e5).toDateString() === d.toDateString()) return T('Yesterday');
-  return d.toLocaleDateString(RU ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', ...(d.getFullYear() !== today.getFullYear() && { year: 'numeric' }) });
+  return d.toLocaleDateString(ES ? 'es-ES' : RU ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', ...(d.getFullYear() !== today.getFullYear() && { year: 'numeric' }) });
 }
 
 const fill = (v, args) => typeof v === 'function' ? v(...args) : v.replace(/\{(\d+)\}/g, (m, i) => (args[i] ?? m));
@@ -60,10 +69,10 @@ export const wayName = (name) => (RU && data[name]) || T(name);
 export function T(s, ...args) {
   if (Array.isArray(s) && s.raw) {  // a tagged template
     const key = s.reduce((acc, part, i) => acc + (i ? `{${i - 1}}` : '') + part, '');
-    if (!RU) return s.reduce((acc, part, i) => acc + (i ? String(args[i - 1]) : '') + part, '');
+    if (!TRANSLATED) return s.reduce((acc, part, i) => acc + (i ? String(args[i - 1]) : '') + part, '');
     return tr(key, args);
   }
-  if (!RU) return args.length ? fill(String(s), args) : s;
+  if (!TRANSLATED) return args.length ? fill(String(s), args) : s;
   return tr(String(s), args);
 }
 
@@ -76,7 +85,7 @@ function tr(key, args) {
 
 // A whole text as it shows: an exact match, then the patterns; null — nothing to change
 export function word(text) {
-  if (!RU || !text) return text;
+  if (!TRANSLATED || !text) return text;
   const v = DICT.get(text);
   if (v !== undefined) return typeof v === 'function' ? v() : v;
   if (depth > 3) return text;
@@ -142,7 +151,7 @@ function walk(root) {
 export function initI18n() {
   document.documentElement.lang = LANG;
   initSwitch();
-  if (!RU) return;
+  if (!TRANSLATED) return;
   walk(document.body);
   new MutationObserver((list) => {
     for (const m of list) {

@@ -1,136 +1,56 @@
-# Boards
+# Placas compatibles
 
-[Main page](../README.md) · [Русский](boards.ru.md)
+[Inicio](../README.md) · [Funciones](features.md)
 
-You pick the board when you create a project, and each project is for one board. The studio offers only what that board can show and do.
+Selecciona la placa al crear el proyecto. El editor muestra las funciones que admite cada modelo. La tabla resume las funciones que indica el autor.
 
-| Board | Battery | Sound | Motion sensor | Load over Wi‑Fi | iPhone app | PopkaMaps |
-| --- | :-: | :-: | :-: | :-: | :-: | :-: |
-| [AMOLED 1.75C](#waveshare-amoled-175c) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [AMOLED 1.75, ‑B, ‑G](#waveshare-amoled-175-175-b-and-175-g) | ✓ | ✓ | ✓ | | ✓ | ✓ |
-| [AMOLED 2.06](#waveshare-amoled-206) | ✓ | ✓ | ✓ | ✓ | ✓ | |
-| [AMOLED 1.8 V2](#waveshare-amoled-18-v2) | ✓ | ✓ | ✓ | | | |
-| [AMOLED 1.43C](#waveshare-amoled-143c) | ✓ | ✓ | | | | |
-| [LCD 1.83](#waveshare-lcd-183) | ✓ | ✓ | ✓ | | | |
-| [LCD 1.47](#waveshare-lcd-147) | | | | | | |
-| [ESP32-S3-GEEK](#waveshare-esp32-s3-geek) | | | | | | |
-| [WT32-SC01 Plus](#wireless-tag-wt32-sc01-plus) | | | | | | |
-| [LCD 4B](#waveshare-lcd-4b) | ✓ | ✓ | | | | |
-| [GUITION 4848S040](#guition-esp32-4848s040) | | | | | | |
-| [P4 LCD 7B](#waveshare-p4-lcd-7b) | | ✓ | | | | ✓ |
+| Placa | Batería | Sonido | Movimiento | Carga por Wi-Fi | App iPhone | PopkaMaps |
+|---|---|---|---|---|---|---|
+| AMOLED 1.75C | Sí | Sí | Sí | Sí | Por probar | Por probar |
+| AMOLED 1.75, -B, -G | Sí | Sí | Sí | No | Sí | Sí |
+| AMOLED 2.06 | Sí | Sí | Sí | Sí | Sí | No |
+| AMOLED 1.8 V2 | Sí | Sí | Sí | No | No | No |
+| AMOLED 1.43C | Sí | Sí | No | No | No | No |
+| LCD 1.83 | Sí | Sí | Sí | No | No | No |
+| LCD 1.47 | No | No | No | No | No | No |
+| ESP32-S3-GEEK | No | No | No | No | No | No |
+| WT32-SC01 Plus | No | No | No | No | No | No |
+| LCD 4B | Sí | Sí | Sí | No | No | No |
+| GUITION 4848S040 | No | No | No | No | No | No |
+| P4 LCD 7B | No | Sí | No | No | No | Sí |
 
-A tick means that PopkaStudio uses it on that board. All of them have Wi-Fi. Video plays on the 7″ board only.
-
-**Community boards** were added by people who own them. They tested them, I haven't: often I don't have that board. To add yours, see [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-**Board makers:** if you want your board in PopkaStudio, write to **lastmail.sk@gmail.com**.
+Todas tienen Wi-Fi. La reproducción de vídeo se ofrece en la placa de 7 pulgadas. Las placas aportadas por la comunidad han sido probadas por sus colaboradores.
 
 ## Waveshare AMOLED 1.75C
 
-A round 1.75″ AMOLED, 466 × 466, with a speaker and microphones. [Waveshare's page](https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm)
+Pantalla redonda de 466 × 466 con altavoz y micrófonos. Tras la primera carga por USB, admite Cargar y En directo por Wi-Fi. El autor aún no había probado PopkaMaps ni la aplicación de iPhone en esta versión.
 
-- Load and Live also work over Wi-Fi, while the board gets power from any USB charger. The first Load goes by cable.
-- Not tried on this board yet: PopkaMaps and the iPhone app. Both run on its twin, the 1.75-G.
+## Waveshare AMOLED 1.75, 1.75-B y 1.75-G
 
-## Waveshare AMOLED 1.75, 1.75-B and 1.75-G
-
-The same round screen, plus a clock chip, a microSD slot and, on the -G, GPS. [Waveshare's page](https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm)
-
-- Everything the 1.75C has, except Load over Wi-Fi.
-- Music also plays MP3 and WAV files from the card's `/music` folder ([YKatrechko](https://github.com/YKatrechko) added it). The card must be FAT32. Most cards over 32 GB come as exFAT: format them to FAT32 first.
-- Not used yet: GPS.
-- Not tried yet: a real battery, waking up by motion, keeping the time while the board is off.
+Pantalla redonda con chip de reloj y microSD. La versión G incluye GPS, que todavía no se utiliza para navegar. La música MP3 y WAV se reproduce desde `/music` en una tarjeta FAT32. La carga del proyecto por Wi-Fi no está disponible.
 
 ## Waveshare AMOLED 2.06
 
-A rectangular 2.06″ AMOLED watch with a strap, 410 × 502, with a speaker, microphones, a clock chip, a microSD slot and a vibration motor. [Waveshare's page](https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm)
-
-- The board of PopkaWatch from the video. It has the most features: the timer, the charging dock, the one-color theme and more are [only here for now](features.md).
-- Works upright and on its side, turned left or right. Every screen has its own layout for each way.
-- Load and Live also work over Wi-Fi. PopkaWatch keeps Wi-Fi off to save the battery and updates from **Settings → Update** on the watch.
-- Not finished: Steps can stay at 0 ([#28](https://github.com/PopaSpinka/PopkaStudio/issues/28)).
+Reloj rectangular de 410 × 502 con correa, altavoz, micrófonos, chip de reloj, microSD y vibración. Incluye temporizadores, base de carga y tema de un solo color. Admite orientación vertical y horizontal. Para actualizar por Wi-Fi, abre Sistema → Actualizar en el reloj. El contador de pasos puede permanecer en cero.
 
 ## Waveshare AMOLED 1.8 V2
 
-Community board by [khromov](https://github.com/khromov). A rectangular 1.8″ AMOLED, 368 × 448, with a speaker, one microphone, a clock chip and a microSD slot. [Waveshare's page](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm)
-
-- Only the V2 works: a CO5300 panel and a CST820 touch. The first version (SH8601, FT3168) isn't supported.
-- Shows the 2.06's screens at its own size.
-- Music also plays MP3 and WAV files from the card's `/music` folder (FAT32).
-- Not tried yet: a real battery, charging, sleep, Wi-Fi, Bluetooth and Live.
+Pantalla rectangular de 368 × 448 con altavoz, micrófono, chip de reloj y microSD. Solo se admite la revisión V2 con panel CO5300 y táctil CST820. Puede reproducir MP3 y WAV desde una tarjeta FAT32. Varias funciones de hardware seguían pendientes de prueba en la documentación original.
 
 ## Waveshare AMOLED 1.43C
 
-Community board by [khromov](https://github.com/khromov). A small round 1.43″ AMOLED, 466 × 466, with a speaker, two microphones and a battery connector. [Waveshare's page](https://www.waveshare.com/esp32-s3-touch-amoled-1.43c.htm)
-
-- Shows the round 1.75C's screens as they are.
-- No motion sensor, clock chip or card slot, so there are no steps and no waking up when you raise your wrist.
-- The battery percent is an estimate from its voltage. The board notices USB only while the battery is charging or a computer is connected. With a full battery, wake the watch first and then plug the cable in.
-- **PWR** only turns the board on and off. If Load can't reach it, hold **BOOT** and press **PWR**.
-- The iPhone app isn't offered: next to a full project there wasn't enough memory for Bluetooth.
-- The panel runs at 80 MHz, above the 50 MHz in its datasheet. It was clean on the one board tried.
-- Not tried yet: Wi-Fi, Bluetooth and a long run on the battery.
+Pantalla redonda de 466 × 466 con altavoz y dos micrófonos. Carece de sensor de movimiento, chip de reloj y ranura de tarjeta. El porcentaje de batería se estima por voltaje. Si no entra en modo de programación, mantén BOOT y pulsa PWR.
 
 ## Waveshare LCD 1.83
 
-Community board by [khromov](https://github.com/khromov). A rectangular 1.83″ IPS LCD, 240 × 284, with a speaker, two microphones, a clock chip and a microSD slot. [Waveshare's page](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.83)
-
-- Shows the 2.06's screens at its own, smaller size.
-- No quick settings yet. Six of the weather widgets and the week arc don't fit this screen.
-- A fast-moving edge can tear: the panel has no frame-sync line.
-- In Always On the board stays awake to keep the backlight on, so on the battery it costs about as much as a dim screen.
-- The panel runs at 80 MHz, Waveshare's examples use 24. It was clean on the one board tried.
-- Not tried yet: a microSD card.
+Pantalla rectangular de 240 × 284 con altavoz, dos micrófonos, chip de reloj y microSD. Algunos widgets no caben en su tamaño. En Siempre activo permanece encendida la retroiluminación.
 
 ## Waveshare LCD 1.47
 
-A tiny 1.47″ screen, 172 × 320, without touch. The first board here on the ESP32-C6: its Wi-Fi 6 and Bluetooth 5 work at the same time. [Waveshare's page](https://www.waveshare.com/esp32-c6-lcd-1.47.htm)
+Pantalla de 172 × 320 sin función táctil, con ESP32-C6. Muestra un reloj grande y puede actuar como puente entre Wi-Fi y Bluetooth.
 
-- Shows the big clock, tall or wide.
-- With Wi-Fi and Bluetooth both on it is a bridge: what comes over Wi-Fi goes on over Bluetooth to another board.
-- Not tried yet: the Bluetooth half of the bridge.
+## Otras placas
 
-## Waveshare ESP32-S3-GEEK
+ESP32-S3-GEEK ofrece una pantalla USB de 1.14 pulgadas. WT32-SC01 Plus ofrece 3.5 pulgadas. LCD 4B y GUITION ofrecen pantallas cuadradas de 4 pulgadas. P4 LCD 7B ofrece 1024 × 600 píxeles y reproducción de vídeo.
 
-Community board by [xandlom](https://github.com/xandlom). A USB-dongle ESP32-S3 board with a 1.14″ IPS LCD (ST7789, 240 × 135), 16 MB Flash, 2 MB PSRAM and a microSD slot, without touch, speaker, battery or motion sensor. [Waveshare's page](https://www.waveshare.com/esp32-s3-geek.htm)
-
-- Shows watch-face layers, Wide (240 × 135) or Tall (135 × 240): you choose when you create a project.
-- Wi-Fi and Bluetooth 5 (one at a time, as on other ESP32-S3 boards).
-- Single-button navigation on **BOOT** (GPIO 0): single click switches to the next screen, double click runs the screen's action (e.g., next Agent mood, next page) or returns to Home, long press (~700 ms) turns the screen off; in the studio, System → Buttons → BOOT changes only this long press (Screen off, Always On or Lock). Serial commands: `screen N`, `next`, `action`, `boot [double|long]`.
-- Not used yet: the microSD card slot (SD_MMC pins 33–38).
-- The author ran it on a real board. Not tried yet: the microSD slot and long runs of Wi-Fi and Bluetooth.
-
-## Wireless-Tag WT32-SC01 Plus
-
-Community board by [dimonmontana](https://github.com/dimonmontana), the first one here. A 3.5″ screen, 320 × 480. [Shop page](https://www.seeedstudio.com/ESP32-Development-board-WT32-SC01-p-4735.html)
-
-- Tall or wide: you choose when you create a project.
-- Watch faces, the gallery, Weather, Settings, About, quick settings, Pomodoro and the games. Weather widgets when it's wide.
-- No sound, radio or video.
-
-## Waveshare LCD 4B
-
-A square 4″ panel, 480 × 480, that fits a wall box, with a speaker, microphones and a battery connector. [Waveshare's page](https://www.waveshare.com/esp32-s3-touch-lcd-4b.htm)
-
-- Every screen has a layout for the square. Screens drop frames while the radio plays.
-- It can listen for your PopkaWatch and show who is home: **System → Receiver**.
-- Not used yet: the motion sensor.
-- Not tried yet: a real battery and Bluetooth from a phone.
-
-## GUITION ESP32-4848S040
-
-Community board by [megane999](https://github.com/megane999). A square 4″ wall panel, 480 × 480. [GUITION's page](https://www.guition.com/esp32-display-module/4-inch-esp32s3-display-module)
-
-- The same layouts as on the LCD 4B, at about 56 frames per second, as fast as this panel goes.
-- No battery, speaker, microphones or motion sensor, so there is no Music, Recorder or Radio.
-- USB goes through a CH340 chip. The board appears as `/dev/cu.usbserial-…` on a Mac (`/dev/cu.wchusbserial…` with WCH's own driver) and as a COM port on Windows.
-- Not tried yet: Bluetooth, Live and Always On over a long time.
-
-## Waveshare P4 LCD 7B
-
-A 7″ screen, 1024 × 600, on the ESP32-P4, with a speaker, microphones and a microSD slot. [Waveshare's page](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7b.htm)
-
-- Wide or tall (600 × 1024, USB at the bottom): you choose when you create a project. Every screen has a layout for both.
-- The only board with Video: clips from a microSD card or from your computer over Wi-Fi. Wide only for now.
-- PopkaMaps, wide only, at about 30 frames per second: **Layers → Maps**.
-- Both versions of the chip, v1.x and v3, are recognized automatically.
+Consulta la [documentación original en inglés](boards.en.md) para los enlaces de hardware y las notas completas de cada placa.

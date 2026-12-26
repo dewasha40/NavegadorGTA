@@ -21,7 +21,7 @@
 // board, only by the cable, and nothing of it is remembered in the project behind.
 import { BOARD, WAY, screenIcon } from './screen.js';
 import { state, emit, on, change, saveAndRemember, projectName } from './state.js';
-import { T, RU } from './i18n.js';
+import { T, RU, ES } from './i18n.js';
 import { pieceOf, pieceName } from './pieces.js';
 
 const $ = (id) => document.getElementById(id);
@@ -204,7 +204,7 @@ export async function onBoard() {
 // "2026-11-06T12:03" → "6 Nov 12:03"
 function when(t) {
   const d = t && new Date(t);
-  return d && !isNaN(d) ? `${d.getDate()} ${d.toLocaleString(RU ? 'ru' : 'en', { month: 'short' })} ${d.toTimeString().slice(0, 5)}` : '';
+  return d && !isNaN(d) ? `${d.getDate()} ${d.toLocaleString(ES ? 'es' : RU ? 'ru' : 'en', { month: 'short' })} ${d.toTimeString().slice(0, 5)}` : '';
 }
 
 // The tips, the dot; Load — enabled when there is a board and nothing runs

@@ -1,100 +1,74 @@
-<h1 align="center">PopkaStudio</h1>
+# NavegadorGTA · PopkaStudio
 
-<p align="center">Make your own smartwatch on an ESP32 board.<br>Design it in the browser, press <b>Load</b>, and it runs on the real screen.</p>
+Editor gratuito y de código abierto para diseñar pantallas de relojes y otros dispositivos pequeños con ESP32. Permite diseñar en el ordenador, previsualizar la pantalla y cargar el diseño en una placa compatible mediante USB.
 
-<p align="center"><a href="#from-the-video-to-your-board">Install</a> · <a href="https://www.youtube.com/@PopaSpinka">YouTube</a> · <a href="#boards">Boards</a> · <a href="#support-the-project">Support</a> · <a href="README.ru.md">Русский</a></p>
+## ¿Qué hace PopkaMaps?
 
-![Street maps on a round ESP32 board: NFS mode, GTA style and Roadster](docs/screenshots/maps.webp)
+PopkaMaps muestra un mapa en una pantalla redonda AMOLED de 1,75 pulgadas. La interfaz incluye estilos inspirados en videojuegos como GTA y Need for Speed. La demostración del autor muestra un coche que circula automáticamente por Manhattan. Los datos del mapa proceden de OpenStreetMap. La conducción es una demostración y todavía no ofrece navegación GPS real.
 
-<p align="center"><sub>PopkaMaps on a round 1.75″ board: the car drives around Manhattan by itself. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</sub></p>
+El proyecto utiliza una placa Waveshare ESP32-S3-Touch-AMOLED-1.75 o 1.75C. Consulta la documentación del proyecto para conocer las funciones disponibles en cada placa.
 
-PopkaStudio is a free, open-source editor for watches and small screens. The board's own code draws the preview, so the watch shows exactly what you see in the editor, at about 60 frames per second.
+## Editor en español
 
-## From the video to your board
+Esta copia añade español al selector del editor web. El idioma predeterminado es ES. También puedes elegir EN o RU. Los nombres de archivos, comandos y parámetros se mantienen para conservar la compatibilidad.
 
-Both projects from [my videos](https://www.youtube.com/@PopaSpinka) are inside, ready to load. No coding needed.
+El firmware del reloj mantiene sus idiomas originales. Para cambiar el idioma de la pantalla física a español haría falta ampliar y compilar el firmware.
 
-**1. Install.** macOS and Linux:
+## Primeros pasos
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/install.sh | bash
-```
+1. Consulta la [guía de instalación](docs/install.md).
+2. Abre PopkaStudio y entra en la pestaña **YouTube**.
+3. Selecciona **PopkaMaps**.
+4. Conecta la placa por USB-C y pulsa **Cargar**.
 
-Windows 10 and 11, in PowerShell:
+La documentación original indica que las herramientas de ESP32 pueden ocupar unos 7 GB y que su instalación puede tardar entre 5 y 20 minutos.
 
-```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/PopaSpinka/PopkaStudio/main/install.ps1 | iex"
-```
+## Funciones del editor
 
-The ESP32 tools take about 7 GB and 5–20 minutes. [What it installs, updates, what to do if it fails](docs/install.md)
+- Añadir relojes, información meteorológica, temporizadores y mapas.
+- Mover, cambiar de tamaño y modificar el color de los elementos.
+- Conectar pantallas mediante pulsaciones y gestos.
+- Usar **Probar** para ejecutar la vista previa en el navegador.
+- Usar **En directo** para ver los cambios en la placa conectada.
+- Crear capas o pantallas propias en C++.
 
-**2. Open.** Run `popkastudio`, go to the **YouTube** tab and pick a project.
+El código de la placa genera la vista previa. Según el autor, la pantalla funciona aproximadamente a 60 fotogramas por segundo.
 
-**3. Load.** Plug the board in with a USB-C cable and press **Load**.
+## PopkaWatch
 
-![The YouTube tab with both projects](docs/screenshots/youtube.webp)
+PopkaWatch es otro proyecto incluido en el editor. Ofrece 20 esferas de reloj y una carrera 3D en la que se gira inclinando la mano y se frena tocando la pantalla. Está pensado para la placa AMOLED de 2,06 pulgadas.
 
-| ![PopkaMaps](docs/screenshots/popkamaps.webp) | ![PopkaWatch](docs/screenshots/popkawatch.webp) |
-| --- | --- |
-| **PopkaMaps** for the AMOLED 1.75<br>[Video](https://www.youtube.com/shorts/8k8irdwMmoA) · Board: [1.75](https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm?&aff_id=115935) or [1.75C](https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?&aff_id=115935) · [Bike mount](https://makerworld.com/en/models/3907343) | **PopkaWatch** for the AMOLED 2.06<br>[Video](https://www.youtube.com/watch?v=w9fAmMABi1w) · [Board](https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm?&aff_id=115935) · [Case](https://makerworld.com/en/models/3784951-popkawatch#profileId-4360903) · [Wall stand](https://makerworld.com/en/models/3784904-popkawatch-ikea-scadis-stand) · [Charger](https://www.amazon.com/dp/B0FF1TRLVW?th=1) |
+La aplicación de iPhone descrita por el autor envía la hora y el tiempo meteorológico por Bluetooth a las placas AMOLED de 2,06 y 1,75 pulgadas. Su compilación requiere Xcode y un identificador de Apple.
 
-<sub>The board links in this table are affiliate links: part of the sale goes to PopkaStudio.</sub>
+## Placas compatibles
 
-**PopkaWatch comes with 20 watch faces.** Swipe to look through them on the watch and tap the one you like:
+| Placa | Pantalla | Microcontrolador |
+|---|---|---|
+| Waveshare AMOLED 1.75 / 1.75C | Redonda, 466 × 466 | ESP32-S3 |
+| Waveshare AMOLED 2.06 | 410 × 502 | ESP32-S3 |
+| Waveshare AMOLED 1.8 V2 | 368 × 448 | ESP32-S3 |
+| Waveshare AMOLED 1.43C | Redonda, 466 × 466 | ESP32-S3 |
+| Waveshare LCD 1.83 | 240 × 284 | ESP32-S3 |
+| Waveshare LCD 1.47 | 172 × 320, solo reloj grande | ESP32-C6 |
+| Waveshare ESP32-S3-GEEK | 240 × 135 | ESP32-S3 |
+| Wireless-Tag WT32-SC01 Plus | 320 × 480 | ESP32-S3 |
+| Waveshare LCD 4B | 480 × 480 | ESP32-S3 |
+| GUITION ESP32-4848S040 | 480 × 480 | ESP32-S3 |
+| Waveshare P4 LCD 7B | 1024 × 600 | ESP32-P4 |
 
-![The 20 watch faces of PopkaWatch](docs/screenshots/faces.webp)
+## Licencia y créditos
 
-**And a 3D race.** Tilt your hand to steer, touch the screen to brake:
+El repositorio declara la licencia MIT. Los datos cartográficos corresponden a colaboradores de OpenStreetMap. El servicio meteorológico Open-Meteo tiene condiciones propias para su API gratuita. PopkaStudio es un proyecto independiente y las marcas mencionadas pertenecen a sus respectivos titulares.
 
-<img src="docs/screenshots/race.webp" width="420" alt="3D Race on the AMOLED 2.06">
+## Documentación
 
-## Make your own
+- [Instalación](docs/install.md)
+- [Funciones del editor y PopkaMaps](docs/features.md)
+- [Placas compatibles](docs/boards.md)
+- [Aplicación para iPhone](docs/iphone-app.md)
+- [Desarrollo](DEVELOPMENT.md)
+- [Contribuciones](CONTRIBUTING.md)
+- [Créditos y privacidad](docs/credits.md)
+- [Repositorio NavegadorGTA](https://github.com/dewasha40/NavegadorGTA)
 
-![The editor: the speed on the map is selected, its place, size and color are on the right](docs/screenshots/editor.webp)
-
-- Put clocks, weather, timers and maps on the screen. Move, resize and recolor every part.
-- Link screens with taps and swipes, like frames in Figma.
-- **Try** runs the watch in the browser. **Live** shows every change on the real board as you make it.
-- Only what you add goes into the firmware.
-- Write your own layer or a whole screen in C++: [DEVELOPMENT.md](DEVELOPMENT.md)
-- English and Russian, in the studio and on the watch.
-
-[Everything it can do](docs/features.md)
-
-## Boards
-
-![The start window: the boards on the left, your projects on the right](docs/screenshots/boards.webp)
-
-| Board | Screen | Chip |
-| --- | --- | --- |
-| Waveshare [AMOLED 1.75C](https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm) and [1.75](https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm) (-B, -G) | 1.75″ round, 466 × 466 | ESP32-S3 |
-| Waveshare [AMOLED 2.06](https://www.waveshare.com/esp32-s3-touch-amoled-2.06.htm) | 2.06″, 410 × 502 | ESP32-S3 |
-| Waveshare [AMOLED 1.8 V2](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm) | 1.8″, 368 × 448 | ESP32-S3 |
-| Waveshare [AMOLED 1.43C](https://www.waveshare.com/esp32-s3-touch-amoled-1.43c.htm) | 1.43″ round, 466 × 466 | ESP32-S3 |
-| Waveshare [LCD 1.83](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.83) | 1.83″, 240 × 284 | ESP32-S3 |
-| Waveshare [LCD 1.47](https://www.waveshare.com/esp32-c6-lcd-1.47.htm) | 1.47″, 172 × 320, big clock only | ESP32-C6 |
-| Waveshare [ESP32-S3-GEEK](https://www.waveshare.com/esp32-s3-geek.htm) | 1.14″, 240 × 135, Wide or Tall | ESP32-S3 |
-| Wireless-Tag [WT32-SC01 Plus](https://www.seeedstudio.com/ESP32-Development-board-WT32-SC01-p-4735.html) | 3.5″, 320 × 480 | ESP32-S3 |
-| Waveshare [LCD 4B](https://www.waveshare.com/esp32-s3-touch-lcd-4b.htm) | 4″ square, 480 × 480 | ESP32-S3 |
-| GUITION [ESP32-4848S040](https://www.guition.com/esp32-display-module/4-inch-esp32s3-display-module) | 4″ square, 480 × 480 | ESP32-S3 |
-| Waveshare [P4 LCD 7B](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7b.htm) | 7″, 1024 × 600 | ESP32-P4 |
-
-The 1.8, 1.43C and 1.83 were added by [khromov](https://github.com/khromov), the WT32-SC01 Plus by [dimonmontana](https://github.com/dimonmontana), the GUITION by [megane999](https://github.com/megane999). Thank you!
-
-[What works on each board](docs/boards.md) · [Add your own board](CONTRIBUTING.md)
-
-## The iPhone app
-
-**PopkaWatch for iPhone** sends the weather and the exact time to the AMOLED 2.06 and 1.75 over Bluetooth. You build it in Xcode with your own Apple ID, free. [How to install it](docs/iphone-app.md)
-
-## Support the project
-
-PopkaStudio is free, but the boards I add to it aren't. You can help through [GitHub Sponsors](https://github.com/sponsors/PopaSpinka), [Buy Me a Coffee](https://buymeacoffee.com/popaspinka) or [Boosty](https://boosty.to/popaspinka). [Subscribing on YouTube](https://www.youtube.com/@PopaSpinka?sub_confirmation=1) is free and helps too.
-
-## License
-
-[MIT](LICENSE): use it for anything, including devices you sell. The weather comes from [Open-Meteo](https://open-meteo.com), whose free API is for noncommercial use only.
-
-Made by [PopaSpinka](https://github.com/PopaSpinka) together with Claude (Anthropic). [Credits, privacy and legal notes](docs/credits.md)
-
-<sub>PopkaStudio is an independent project. GTA, Need for Speed, Cyberpunk, Fallout, Waveshare, ESP32 and other names belong to their owners, who have nothing to do with it.</sub>
+La documentación original en inglés se conserva en los archivos `.en.md`. El código y los avisos de licencia conservan sus identificadores originales.
