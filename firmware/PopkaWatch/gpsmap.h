@@ -36,6 +36,8 @@ extern const HaloFont gm_d66, gm_d54, gm_t28, gm_t18;  // (Road: the speed, the 
 extern const HaloMask gm_ic_left, gm_ic_right, gm_ic_sleft, gm_ic_sright, gm_ic_hleft, gm_ic_hright, gm_ic_straight,
     gm_ic_finish, gm_ic_home, gm_ic_homeb;
 
+#include "phone_map.h"
+
 namespace gm {
 
 static constexpr float CAR_DY = 62;  // the car below the centre (heading up)
@@ -3829,7 +3831,8 @@ static __attribute__((optimize("O2"))) void road_frame(float s, float dt, float 
     rd_text(f, "km/h", x, b, k, part_col(GMP_KMH, 0, C_DIM), 1);
   }
   if (O.on && (rd_lost || rd_off || rd_picked(GMP_NOTE))) {
-    const char *t = rd_off ? "New route" : "No GPS";
+    const bool outside = live && nv_pos_seq != 0 && !nv_fix && halo_ms() - nv_fix_ms <= 5000;
+    const char *t = outside ? "SIN MAPA" : rd_off ? "New route" : "No GPS";
     const HaloFont &f = O.f1 ? *O.f1 : gm_t28;
     const float k = O.f1 ? 1 : O.k, w = halo_text_width(f, t) * k + 40 * O.k, h = 46 * RD_U * O.k, cx = F.v_ox + O.dx, cy = F.v_cary - 62 + O.dy;
     const uint32_t c = part_col(GMP_NOTE, 0, C_HOME);
@@ -5720,7 +5723,16 @@ static void gm_layout(const FaceScreen &S, int i, float a, const HaloView &v) {
 }
 static void gm_draw(const FaceScreen &S, int i) {
   if (!S.run[i].gm || !gm::ready || gm::gm_a <= 0 || !gm::cv_ok) return;
+#if FN_BT && HAS_GPSMAP && !defined(__EMSCRIPTEN__)
+  gm::NavIn position;
+  portENTER_CRITICAL(&gm::nav_mux);
+  position = gm::nav_in;
+  portEXIT_CRITICAL(&gm::nav_mux);
+  const bool valid = position.pos_seq != 0 && halo_ms() - gm::nv_fix_ms < 15000;
+  phone_map::draw(position.lat, position.lon, position.spd, valid);
+#else
   gm::draw_band();
+#endif
 }
 #if HAS_MAPPICK
 #ifdef HALO_ROUND

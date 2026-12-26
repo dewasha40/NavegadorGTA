@@ -404,7 +404,7 @@ GPSMAP_PART_FONTS = {"homedist": {"road": ("gm_t22",), "": ("gm_n26",)},
                      "street": {"road": ("gm_t28", "gm_t22"), "": ("gm_t22",)}}
 GPSMAP_PART_OWN = {"dx": 0, "dy": 0, "scale": 1, "color": "", "color2": "", "v": -1, "hidden": False, "gone": False}  # (as the look has it; gone — deleted from this look)
 LOOKS["mpart"] = GPSMAP_LOOKS
-GPSMAP_FILES = ("gpsmap.h", "gpsmap_data.h", "mappick.h", "mappick_rect.h")
+GPSMAP_FILES = ("gpsmap.h", "gpsmap_data.h", "phone_map.h", "mappick.h", "mappick_rect.h")
 # Its themes (gpsmap.h TH_* — the same order; 22 Dec 2026, web/mockups/navthemes.html): each look has its own (the layer's
 # "th_road", "th_tilt", "th_wide" — p3's hundreds and up); a project from before them — what it looked like
 GPSMAP_THEMES = ("standard", "day", "neon", "roadster", "fallout", "cyber", "gtanight", "gtaday")
@@ -1450,7 +1450,7 @@ ROUND_APP_FONTS["vacuum"] = WATCH_APP_FONTS["vacuum"]
 # (Material Symbols Rounded: turn left / right, slight, sharp, straight, flag, home)
 ROUND_APP_FONTS["gpsmap"] = [
     "font  gm_n26   GoogleSansFlex.ttf  26  digits latin punct  @wght=660,ROND=100   # GPS map: the turn's distance",
-    "font  gm_t15   GoogleSansFlex.ttf  15  latin digits punct \"…·\"  @wght=620,wdth=104,ROND=100   # GPS map: the street, km/h",
+    "font  gm_t15   GoogleSansFlex.ttf  15  latin digits punct \"…·©\"  @wght=620,wdth=104,ROND=100   # GPS map: the street, km/h",
     "font  gm_t22   GoogleSansFlex.ttf  22  latin digits punct \"…·\"  @wght=660,wdth=104,ROND=100   # GPS map, the looks: the street's sign",
     "font  gm_c132  GoogleSansFlex.ttf  132  digits  @wght=660,wdth=62,ROND=100   # GPS map, the looks: the speed in the wide strip",
     "font  gm_d56   GoogleSansFlex.ttf  56  digits punct  @wght=660,ROND=100   # GPS map, Tilt: the metres to the turn",
@@ -3607,7 +3607,7 @@ def write_sketch(project, folder, meta=None):
            "#pragma once", f"#define FN_WIFI {1 if wifi else 0}",
            "// The networks scan for the editor's Wi-Fi window (wifiscan.h): never in a PopkaWatch project (no Wi-Fi there),",
            "// nor with the GPS map and the phone link together (21 Dec 2026: the map left the link's Bluetooth no room)",
-           f"#define FN_WIFISCAN {0 if pw_kind or (wxble and any(layer['type'] == 'gpsmap' for layer in all_layers)) else 1}",
+           f"#define FN_WIFISCAN {0 if pw_kind or ((wxble or fn['bt']['on']) and any(layer['type'] == 'gpsmap' for layer in all_layers)) else 1}",
            "// Update mode (updmode.h): a PopkaWatch project loads over Wi-Fi through the updater in the other app slot",
            f"#define FN_UPDATER {1 if updater_in(project) else 0}",
            f"#define FN_BT {1 if fn['bt']['on'] and not radio and not (wxble or station) else 0}",

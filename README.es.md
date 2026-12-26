@@ -10,9 +10,15 @@
 
 Editor gratuito y de código abierto para diseñar pantallas de relojes y otros dispositivos pequeños con ESP32. Permite diseñar en el ordenador, previsualizar la pantalla y cargar el diseño en una placa compatible mediante USB.
 
+## GPS Android con mapa de Asturias
+
+Esta versión añade una aplicación Android que envía la ubicación, el mapa y las indicaciones a una pantalla AMOLED 1.75 B/G de 16 MB mediante Bluetooth. Una vez descargados los datos, el mapa y el cálculo de rutas entre coordenadas funcionan sin internet; la búsqueda de direcciones por nombre puede necesitar conexión. El proyecto es experimental y las pruebas de navegación continúan.
+
+[Instalar la aplicación y preparar el firmware GPS](android/README.md) · [Descargar el APK de prueba](android/GPS-PopkaMaps.apk)
+
 ## ¿Qué hace PopkaMaps?
 
-PopkaMaps muestra un mapa en una pantalla redonda AMOLED de 1,75 pulgadas. La interfaz incluye estilos inspirados en videojuegos como GTA y Need for Speed. La demostración del autor muestra un coche que circula automáticamente por Manhattan. Los datos del mapa proceden de OpenStreetMap. La conducción es una demostración y todavía no ofrece navegación GPS real.
+PopkaMaps muestra un mapa en una pantalla redonda AMOLED de 1,75 pulgadas. La interfaz incluye estilos inspirados en videojuegos como GTA y Need for Speed. La demostración del autor muestra un coche que circula automáticamente por Manhattan. Los datos del mapa proceden de OpenStreetMap. El proyecto original incluía una demostración; esta versión añade el enlace GPS con Android descrito arriba.
 
 El proyecto utiliza una placa Waveshare ESP32-S3-Touch-AMOLED-1.75 o 1.75C. Consulta la documentación del proyecto para conocer las funciones disponibles en cada placa.
 
@@ -20,7 +26,7 @@ El proyecto utiliza una placa Waveshare ESP32-S3-Touch-AMOLED-1.75 o 1.75C. Cons
 
 Esta copia añade español al selector del editor web. El idioma predeterminado es ES. También puedes elegir EN o RU. Los nombres de archivos, comandos y parámetros se mantienen para conservar la compatibilidad.
 
-El firmware del reloj mantiene sus idiomas originales. Para cambiar el idioma de la pantalla física a español haría falta ampliar y compilar el firmware.
+Las pantallas originales del reloj mantienen sus idiomas; la pantalla GPS añadida muestra sus indicaciones en español.
 
 ## Primeros pasos
 

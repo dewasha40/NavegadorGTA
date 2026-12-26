@@ -29,3 +29,6 @@ PopkaStudio/app/
 # The Windows installer: its build, and install.ps1 -Setup's log
 installer/Output/
 install.log
+
+# Archivos temporales y clave local de compilación Android
+/android/build/
